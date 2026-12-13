@@ -1,5 +1,39 @@
 # Asset management analytics
 
+## Mortgage and private credit research reporting
+
+**How do you turn daily market observations into a recurring research deck?** This project consolidates market feeds in Excel, aggregates observations into comparable series and exports finished charts directly into PowerPoint for review alongside analyst commentary.
+
+| Stage | Implementation in the research workflow |
+| --- | --- |
+| Collect | Bring market observations into two feed sheets and standardize the dates. |
+| Consolidate | Align observations by date in a central analysis panel. Separate worksheets cover business development companies, mortgage REITs and mortgage-backed securities. |
+| Analyze | Aggregate series, compare indicators and use regression calculations to study relationships across markets. |
+| Chart | Maintain 39 Excel chart objects. The example export batch contains 33 numbered charts, each in PNG and EMF formats. |
+| Present | The 54-slide report combines charts with commentary on funding costs, interest rate volatility, liquidity and housing risk. |
+
+### Reproduce the chart-to-slide process
+
+[Open the Python demonstration](research_reporting.py) · Python 3.10+
+
+The public example uses fictional rates and a simplified calculation. The original Excel models, market feeds and research slides remain private.
+
+```bash
+python -m pip install "matplotlib>=3.6" "python-pptx>=1.0"
+python research_reporting.py
+```
+
+Open **synthetic_spreads.pptx** in the working directory. The script matches 119 daily observations, subtracts the benchmark rate from the mortgage rate on each matched date, and plots six monthly averages. It passes the chart directly to PowerPoint in memory.
+
+| Monthly average spread | Jan | Feb | Mar | Apr | May | Jun |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Basis points | 181.2 | 171.8 | 181.8 | 193.5 | 183.8 | 206.2 |
+| Matched days | 20 | 20 | 19 | 19 | 22 | 19 |
+
+**Why match dates first?** When one feed skips a day, subtracting independent monthly averages can mix different trading days. The demo excludes unmatched dates and reports how many observations support each bar.
+
+## Distribution and pricing
+
 Three decisions for a private credit distribution team. All firms, costs and outcomes are fictional. Each example uses the same small [Python script](distribution.py) so you can change an assumption and reproduce the results.
 
 | Decision | Finding | Next action |
