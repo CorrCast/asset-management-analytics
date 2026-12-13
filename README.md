@@ -32,6 +32,35 @@ Open **synthetic_spreads.pptx** in the working directory. The script matches 119
 
 **Why match dates first?** When one feed skips a day, subtracting independent monthly averages can mix different trading days. The demo excludes unmatched dates and reports how many observations support each bar.
 
+## 5× Dow strategy in Excel
+
+[Download the workbook builder](dow_mtd.py) · Python 3.10+ · Excel formulas and charts
+
+**When does the model take exposure?** Each day it adds DIA’s close-to-close percentage change to a running monthly sum. A positive sum at yesterday’s close turns on 5× exposure for today. Otherwise the modeled return is zero. The balance compounds daily, while the signal uses simple addition.
+
+The first trading day of a month still uses the prior month’s final signal. That day’s return starts the new sum. The initial partial month starts flat.
+
+| Historical workbook snapshot | Result |
+| --- | ---: |
+| DIA closes, 14 Nov 2018 through 30 Oct 2026 | 2,000 |
+| Days with exposure | 1,258 of 1,999 |
+| Starting balance | $5,000.00 |
+| Ending balance | $37,790.20 |
+| Maximum peak-to-trough drawdown | **−64.68%** |
+
+These are hypothetical gross results from the original price snapshot. The model assumes execution at the same close used to determine the next position. It excludes financing, fees, slippage, margin calls and cash interest. A 20% decline on an exposed day would wipe out the modeled balance. The historical result depends on the sample and close series.
+
+### Build the Excel workbook
+
+```bash
+python -m pip install openpyxl XlsxWriter
+python dow_mtd.py
+```
+
+Open **dow_synthetic.xlsx** for the fictional example. To use local data, run `python dow_mtd.py prices.xlsx` with a header row, Excel dates in column A and positive closing prices in B, oldest first on the active sheet. The output is **dow_local.xlsx**. Running again replaces the corresponding output. The original market data is excluded.
+
+Columns C–G reproduce the daily return, leveraged return, monthly sum, strategy return and balance. The builder adds a running peak and drawdown in H–I plus two charts. Recalculated balances matched all 2,000 source balances to the cent.
+
 ## Distribution and pricing
 
 Three decisions for a private credit distribution team. All firms, costs and outcomes are fictional. Each example uses the same small [Python script](distribution.py) so you can change an assumption and reproduce the results.
